@@ -21,9 +21,12 @@
   </a>
 
   <nav class="navbar__nav" role="navigation" aria-label="Navegación administrativo">
-    <a href="administrador.html" class="navbar__link active" aria-current="page">
+    <a href="#resumen" class="navbar__link active" aria-current="page">
       <span class="icon" aria-hidden="true">🏠</span> Panel
     </a>
+    <a href="#proteina-admin-title" class="navbar__link">Proteína</a>
+    <a href="#menu-admin-title" class="navbar__link">Menú</a>
+    <a href="#entregas-title" class="navbar__link">Entregas</a>
     <a href="qr.html" class="navbar__link">Recogida</a>
     <a href="historial.html" class="navbar__link">
       <span class="icon" aria-hidden="true">📋</span> Historial
@@ -54,7 +57,7 @@
   <main class="main-content" role="main">
 
     <!-- Encabezado -->
-    <div class="page-header">
+    <div class="page-header" id="resumen">
       <p class="page-header__greeting" id="admin-saludo">Panel de Administración</p>
       <h1 class="page-header__title">Panel Administrativo</h1>
       <p class="page-header__subtitle" id="fecha-hoy-admin"></p>
@@ -115,10 +118,10 @@
               <label for="proteina-desc-input" class="form-label">Descripción</label>
               <textarea id="proteina-desc-input" class="form-textarea" placeholder="Descripción breve de la preparación..." rows="3"></textarea>
             </div>
-            <button id="btn-guardar-proteina" class="btn btn--primary btn--full">
+            <button id="btn-guardar-proteina" class="btn btn--primary btn--full" type="button">
               Guardar proteína del día
             </button>
-            <div id="msg-proteina" class="hidden mt-4"></div>
+            <div id="msg-proteina" class="hidden mt-4" role="status" aria-live="polite"></div>
           </div>
         </div>
       </section>
@@ -131,7 +134,7 @@
               <span class="icon" aria-hidden="true">🍽️</span>
               <span id="menu-form-title-text">Agregar plato al menú</span>
             </h2>
-            <button id="btn-nuevo-plato" class="btn btn--secondary btn--sm">
+            <button id="btn-nuevo-plato" class="btn btn--secondary btn--sm" type="button">
               + Nuevo
             </button>
           </div>
@@ -169,15 +172,15 @@
             </div>
 
             <div style="display:flex; gap: var(--space-3);">
-              <button id="btn-guardar-plato" class="btn btn--primary" style="flex:1;">
+              <button id="btn-guardar-plato" class="btn btn--primary" style="flex:1;" type="button">
                 <span id="btn-guardar-text">Agregar plato</span>
               </button>
-              <button id="btn-cancelar-edicion" class="btn btn--ghost hidden">
+              <button id="btn-cancelar-edicion" class="btn btn--ghost hidden" type="button">
                 Cancelar
               </button>
             </div>
 
-            <div id="msg-menu" class="hidden mt-4"></div>
+            <div id="msg-menu" class="hidden mt-4" role="status" aria-live="polite"></div>
           </div>
         </div>
       </section>
