@@ -216,6 +216,29 @@ function obtenerMenu() {
 }
 
 /**
+ * Obtiene la ilustración local correspondiente al tipo de plato.
+ * @param {string} categoria
+ * @returns {string}
+ */
+function obtenerImagenPlato(categoria) {
+  const tipo = String(categoria || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  if (tipo.includes('casado') || tipo.includes('tradicional')) return 'assets/almuerzos/casado.jpg';
+  if (tipo.includes('sopa') || tipo.includes('crema')) return 'assets/almuerzos/sopa.jpg';
+  if (tipo.includes('vegetariano') || tipo.includes('vegano') || tipo.includes('ensalada')) {
+    return 'assets/almuerzos/vegetariano.jpg';
+  }
+  if (tipo.includes('pasta') || tipo.includes('espagueti') || tipo.includes('lasana')) {
+    return 'assets/almuerzos/pasta.jpg';
+  }
+  if (tipo.includes('especial') || tipo.includes('otro')) return 'assets/almuerzos/especial.jpg';
+  return 'assets/almuerzos/almuerzo.jpg';
+}
+
+/**
  * Guarda los platos del menú.
  * @param {Array} menu
  */

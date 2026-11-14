@@ -150,7 +150,12 @@ function renderizarMenuAdmin() {
     tr.innerHTML = `
       <td>
         <div style="display:flex; align-items:center; gap: var(--space-3);">
-          <span style="font-size:20px;" aria-hidden="true">${plato.emoji || '🍽️'}</span>
+          <img
+            class="admin-menu__image"
+            src="${obtenerImagenPlato(plato.categoria)}"
+            alt="Imagen de ${escapeHTML(plato.categoria || 'almuerzo')}"
+            loading="lazy"
+          />
           <div>
             <div style="font-weight:600;">${escapeHTML(plato.nombre)}</div>
             <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">

@@ -187,8 +187,10 @@ function renderizarMenu() {
     card.setAttribute('data-id', plato.id);
     card.innerHTML = `
       <div class="meal-card__selected-check" aria-hidden="true">✓</div>
+      <div class="meal-card__image">
+        <img src="${obtenerImagenPlato(plato.categoria)}" alt="" loading="lazy" />
+      </div>
       <div class="meal-card__header">
-        <span class="meal-card__emoji" aria-hidden="true">${plato.emoji || '🍽️'}</span>
         <span class="meal-card__name">${plato.nombre}</span>
         <span class="meal-card__badge">${plato.categoria || 'Almuerzo'}</span>
       </div>
