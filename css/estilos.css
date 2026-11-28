@@ -5,36 +5,36 @@
 
 /* ---------- Variables de diseño ---------- */
 :root {
-  --color-primary:       #365b49;
-  --color-primary-light: #547765;
-  --color-primary-dark:  #294638;
-  --color-secondary:     #eaf0eb;
-  --color-accent:        #f2eee6;
-  --color-highlight:     #b28b58;
+  --color-primary:       #b84a39;
+  --color-primary-light: #cf6757;
+  --color-primary-dark:  #8f3426;
+  --color-secondary:     #f7ebe6;
+  --color-accent:        #f5efe6;
+  --color-highlight:     #d49a3a;
 
   /* Escala de grises */
   --color-white:      #ffffff;
-  --color-bg:         #f5f5f1;
+  --color-bg:         #faf7f4;
   --color-surface:    #ffffff;
-  --color-border:     #e2e5df;
-  --color-text:       #27332d;
-  --color-text-muted: #68736d;
+  --color-border:     #e8e0d8;
+  --color-text:       #2c2421;
+  --color-text-muted: #6e625d;
 
   /* Estados */
-  --color-success:  #3d6c50;
-  --color-warning:  #9a7135;
-  --color-danger:   #a64d48;
-  --color-info:     #526b68;
+  --color-success:  #3b7a57;
+  --color-warning:  #b57c24;
+  --color-danger:   #b83b35;
+  --color-info:     #4f6d7a;
 
   /* Badges de estado */
-  --badge-pending-bg:    #f4eddf;
-  --badge-pending-color: #816333;
-  --badge-done-bg:       #e8f0e8;
-  --badge-done-color:    #42654b;
-  --badge-cancel-bg:     #f4e9e7;
-  --badge-cancel-color:  #8e4b46;
-  --badge-reserved-bg:   #e9eeeb;
-  --badge-reserved-color:#536b5d;
+  --badge-pending-bg:    #faeed9;
+  --badge-pending-color: #8c5d19;
+  --badge-done-bg:       #e6f2eb;
+  --badge-done-color:    #2f6346;
+  --badge-cancel-bg:     #f9e6e5;
+  --badge-cancel-color:  #91302b;
+  --badge-reserved-bg:   #edf2f4;
+  --badge-reserved-color:#3d5863;
 
   /* Tipografía */
   --font-family: Inter, "Segoe UI", system-ui, sans-serif;
