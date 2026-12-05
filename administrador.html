@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lunch Go — Panel Administrativo</title>
   <meta name="description" content="Panel administrativo de Lunch Go: gestiona el menú del día, revisa reservas y controla las entregas." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/estilos.css" />
 </head>
 <body>
@@ -46,7 +47,7 @@
     >
       <span></span><span></span><span></span>
     </button>
-    <button id="btn-logout" class="btn btn--ghost btn--sm" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button>
+    <button id="btn-logout" class="btn btn--ghost btn-outline-secondary btn--sm" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button>
   </div>
 </header>
 
@@ -54,7 +55,7 @@
 
 <!-- CONTENIDO PRINCIPAL -->
 <div class="page-wrapper">
-  <main class="main-content" role="main">
+  <main class="main-content container" role="main">
 
     <!-- Encabezado -->
     <div class="page-header" id="resumen">
@@ -69,23 +70,23 @@
         <span class="icon" aria-hidden="true">📊</span>
         Resumen del día
       </h2>
-      <div class="stats-grid" role="list" aria-label="Estadísticas de reservas del día">
-        <div class="stat-card" role="listitem">
+      <div class="stats-grid row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3" role="list" aria-label="Estadísticas de reservas del día">
+        <div class="stat-card col" role="listitem">
           <div class="stat-card__icon stat-card__icon--blue" aria-hidden="true">📅</div>
           <div class="stat-card__value" id="stat-total">0</div>
           <div class="stat-card__label">Reservas registradas</div>
         </div>
-        <div class="stat-card" role="listitem">
+        <div class="stat-card col" role="listitem">
           <div class="stat-card__icon stat-card__icon--green" aria-hidden="true">✅</div>
           <div class="stat-card__value" id="stat-entregadas">0</div>
           <div class="stat-card__label">Almuerzos entregados</div>
         </div>
-        <div class="stat-card" role="listitem">
+        <div class="stat-card col" role="listitem">
           <div class="stat-card__icon stat-card__icon--yellow" aria-hidden="true">⏳</div>
           <div class="stat-card__value" id="stat-pendientes">0</div>
           <div class="stat-card__label">Pendientes de entrega</div>
         </div>
-        <div class="stat-card" role="listitem">
+        <div class="stat-card col" role="listitem">
           <div class="stat-card__icon stat-card__icon--red" aria-hidden="true">❌</div>
           <div class="stat-card__value" id="stat-canceladas">0</div>
           <div class="stat-card__label">Canceladas</div>
@@ -94,10 +95,10 @@
     </section>
 
     <!-- ===== GRID: GESTIÓN DE MENÚ Y PROTEÍNA ===== -->
-    <div class="admin-grid">
+    <div class="admin-grid row g-4">
 
       <!-- COLUMNA 1: Proteína del día -->
-      <section aria-labelledby="proteina-admin-title">
+      <section class="col-12 col-lg-6" aria-labelledby="proteina-admin-title">
         <div class="card">
           <div class="card__header">
             <h2 id="proteina-admin-title" class="card__title">
@@ -108,17 +109,17 @@
           <div class="card__body">
             <div class="form-group">
               <label for="proteina-emoji-input" class="form-label">Icono de proteína (opcional)</label>
-              <input type="text" id="proteina-emoji-input" class="form-input" placeholder="🍗" maxlength="4" />
+              <input type="text" id="proteina-emoji-input" class="form-input form-control" placeholder="🍗" maxlength="4" />
             </div>
             <div class="form-group">
               <label for="proteina-nombre-input" class="form-label">Nombre <span class="required">*</span></label>
-              <input type="text" id="proteina-nombre-input" class="form-input" placeholder="Ej: Pollo asado" />
+              <input type="text" id="proteina-nombre-input" class="form-input form-control" placeholder="Ej: Pollo asado" />
             </div>
             <div class="form-group">
               <label for="proteina-desc-input" class="form-label">Descripción</label>
-              <textarea id="proteina-desc-input" class="form-textarea" placeholder="Descripción breve de la preparación..." rows="3"></textarea>
+              <textarea id="proteina-desc-input" class="form-textarea form-control" placeholder="Descripción breve de la preparación..." rows="3"></textarea>
             </div>
-            <button id="btn-guardar-proteina" class="btn btn--primary btn--full" type="button">
+            <button id="btn-guardar-proteina" class="btn btn--primary btn-primary btn--full" type="button">
               Guardar proteína del día
             </button>
             <div id="msg-proteina" class="hidden mt-4" role="status" aria-live="polite"></div>
@@ -127,14 +128,14 @@
       </section>
 
       <!-- COLUMNA 2: Agregar / Editar plato del menú -->
-      <section aria-labelledby="menu-admin-title">
+      <section class="col-12 col-lg-6" aria-labelledby="menu-admin-title">
         <div class="card">
           <div class="card__header">
             <h2 id="menu-admin-title" class="card__title">
               <span class="icon" aria-hidden="true">🍽️</span>
               <span id="menu-form-title-text">Agregar plato al menú</span>
             </h2>
-            <button id="btn-nuevo-plato" class="btn btn--secondary btn--sm" type="button">
+            <button id="btn-nuevo-plato" class="btn btn--secondary btn-outline-primary btn--sm" type="button">
               + Nuevo
             </button>
           </div>
@@ -143,21 +144,21 @@
 
             <div class="form-group">
               <label for="plato-emoji" class="form-label">Icono del plato (opcional)</label>
-              <input type="text" id="plato-emoji" class="form-input" placeholder="🍛" maxlength="4" />
+              <input type="text" id="plato-emoji" class="form-input form-control" placeholder="🍛" maxlength="4" />
             </div>
             <div class="form-group">
               <label for="plato-nombre" class="form-label">Nombre del plato <span class="required">*</span></label>
-              <input type="text" id="plato-nombre" class="form-input" placeholder="Ej: Casado Tradicional" />
+              <input type="text" id="plato-nombre" class="form-input form-control" placeholder="Ej: Casado Tradicional" />
               <span id="plato-nombre-error" class="form-error" role="alert"></span>
             </div>
             <div class="form-group">
               <label for="plato-desc" class="form-label">Descripción <span class="required">*</span></label>
-              <textarea id="plato-desc" class="form-textarea" placeholder="Descripción del plato..." rows="3"></textarea>
+              <textarea id="plato-desc" class="form-textarea form-control" placeholder="Descripción del plato..." rows="3"></textarea>
               <span id="plato-desc-error" class="form-error" role="alert"></span>
             </div>
             <div class="form-group">
               <label for="plato-acomp" class="form-label">Acompañamientos (separados por coma)</label>
-              <input type="text" id="plato-acomp" class="form-input" placeholder="Arroz, Frijoles, Ensalada" />
+              <input type="text" id="plato-acomp" class="form-input form-control" placeholder="Arroz, Frijoles, Ensalada" />
             </div>
             <div class="form-group">
               <label for="plato-categoria" class="form-label">Categoría</label>
@@ -172,10 +173,10 @@
             </div>
 
             <div style="display:flex; gap: var(--space-3);">
-              <button id="btn-guardar-plato" class="btn btn--primary" style="flex:1;" type="button">
+              <button id="btn-guardar-plato" class="btn btn--primary btn-primary" style="flex:1;" type="button">
                 <span id="btn-guardar-text">Agregar plato</span>
               </button>
-              <button id="btn-cancelar-edicion" class="btn btn--ghost hidden" type="button">
+              <button id="btn-cancelar-edicion" class="btn btn--ghost btn-outline-secondary hidden" type="button">
                 Cancelar
               </button>
             </div>
@@ -194,8 +195,8 @@
           Platos configurados
         </h2>
       </div>
-      <div class="table-wrapper">
-        <table class="table" aria-label="Lista de platos del menú">
+      <div class="table-wrapper table-responsive">
+        <table class="table table-hover align-middle" aria-label="Lista de platos del menú">
           <thead>
             <tr>
               <th scope="col">Plato</th>
@@ -219,8 +220,8 @@
         Control de entregas — Hoy
       </h2>
 
-      <div class="table-wrapper">
-        <table class="table" id="tabla-entregas" aria-label="Registro de entregas del día">
+      <div class="table-wrapper table-responsive">
+        <table class="table table-hover align-middle" id="tabla-entregas" aria-label="Registro de entregas del día">
           <thead>
             <tr>
               <th scope="col">Empleado</th>
@@ -248,6 +249,7 @@
 </div>
 
 <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="js/auth.js"></script>
 <script src="js/administrador.js"></script>
 <script src="js/nav.js"></script>

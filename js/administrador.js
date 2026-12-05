@@ -172,7 +172,7 @@ function renderizarMenuAdmin() {
       <td>
         <div style="display:flex; gap: var(--space-2); flex-wrap:wrap;">
           <button
-            class="btn btn--secondary btn--sm"
+            class="btn btn--secondary btn-outline-primary btn--sm"
             data-action="editar"
             data-id="${plato.id}"
             aria-label="Editar plato ${escapeHTML(plato.nombre)}"
@@ -180,7 +180,7 @@ function renderizarMenuAdmin() {
             ✏️ Editar
           </button>
           <button
-            class="btn btn--ghost btn--sm"
+            class="btn btn--ghost btn-outline-secondary btn--sm"
             data-action="toggle"
             data-id="${plato.id}"
             aria-label="${plato.activo ? 'Desactivar' : 'Activar'} plato ${escapeHTML(plato.nombre)}"

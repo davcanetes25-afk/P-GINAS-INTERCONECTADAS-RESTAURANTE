@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lunch Go — Panel del Empleado</title>
   <meta name="description" content="Consulta el menú del día y realiza tu reserva de almuerzo en Lunch Go." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/estilos.css" />
 </head>
 <body>
@@ -48,7 +49,7 @@
     </button>
     <button
       id="btn-logout"
-      class="btn btn--ghost btn--sm"
+      class="btn btn--ghost btn-outline-secondary btn--sm"
       aria-label="Cerrar sesión"
       title="Cerrar sesión"
     >
@@ -72,7 +73,7 @@
 
 <!-- CONTENIDO PRINCIPAL -->
 <div class="page-wrapper">
-  <main class="main-content" id="main-content" role="main">
+  <main class="main-content container" id="main-content" role="main">
 
     <!-- Encabezado de bienvenida -->
     <div class="page-header">
@@ -108,7 +109,7 @@
 
     <!-- ===== MENÚ DEL DÍA ===== -->
     <section aria-labelledby="menu-section-title">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-5);">
+      <div class="d-flex align-items-center justify-content-between mb-4">
         <h2 id="menu-section-title" class="section-title" style="margin-bottom:0; border-bottom:none;">
           <span class="icon" aria-hidden="true">🍽️</span>
           Menú del día
@@ -117,7 +118,7 @@
       </div>
 
       <!-- Tarjetas de almuerzos -->
-      <div class="menu-grid" id="menu-grid" role="list" aria-label="Opciones de almuerzo disponibles">
+      <div class="menu-grid row g-4" id="menu-grid" role="list" aria-label="Opciones de almuerzo disponibles">
         <!-- Generado por JS -->
       </div>
     </section>
@@ -141,7 +142,7 @@
         </div>
         <button
           id="btn-reservar"
-          class="btn btn--primary btn--lg"
+          class="btn btn--primary btn-primary btn--lg"
           aria-label="Confirmar reserva del almuerzo seleccionado"
         >
           <span class="icon" aria-hidden="true">✅</span>
@@ -151,7 +152,7 @@
     </div>
 
     <!-- ===== MIS RESERVAS ===== -->
-    <section aria-labelledby="reservas-section-title" style="margin-top: var(--space-10);">
+    <section aria-labelledby="reservas-section-title" class="mt-5">
       <h2 id="reservas-section-title" class="section-title">
         <span class="icon" aria-hidden="true">📅</span>
         Mis reservas de hoy
@@ -167,7 +168,7 @@
 
 <!-- ===== MODAL DE CONFIRMACIÓN DE RESERVA ===== -->
 <div id="modal-reserva" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-reserva-title">
-  <div class="modal">
+  <div class="modal-panel">
     <h2 class="modal__title" id="modal-reserva-title">
       <span class="icon" aria-hidden="true">🍽️</span>
       Confirmar reserva
@@ -188,8 +189,8 @@
     </div>
 
     <div class="modal__actions">
-      <button id="btn-cancelar-modal" class="btn btn--ghost">Cancelar</button>
-      <button id="btn-confirmar-reserva" class="btn btn--primary">
+      <button id="btn-cancelar-modal" class="btn btn--ghost btn-outline-secondary">Cancelar</button>
+      <button id="btn-confirmar-reserva" class="btn btn--primary btn-primary">
         <span class="icon" aria-hidden="true">✅</span>
         Confirmar reserva
       </button>
@@ -199,7 +200,7 @@
 
 <!-- ===== MODAL DE DETALLES DEL PLATO ===== -->
 <div id="modal-detalles" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-detalles-title">
-  <div class="modal">
+  <div class="modal-panel">
     <h2 class="modal__title" id="modal-detalles-title">
       <span class="icon" id="detalle-emoji" aria-hidden="true">🍽️</span>
       <span id="detalle-nombre">Detalle del plato</span>
@@ -215,8 +216,8 @@
     </div>
 
     <div class="modal__actions">
-      <button id="btn-cerrar-detalles" class="btn btn--ghost">Cerrar</button>
-      <button id="btn-seleccionar-desde-detalles" class="btn btn--primary">
+      <button id="btn-cerrar-detalles" class="btn btn--ghost btn-outline-secondary">Cerrar</button>
+      <button id="btn-seleccionar-desde-detalles" class="btn btn--primary btn-primary">
         <span class="icon" aria-hidden="true">🍽️</span>
         Seleccionar este plato
       </button>
@@ -225,6 +226,7 @@
 </div>
 
 <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="js/auth.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/empleado.js"></script>

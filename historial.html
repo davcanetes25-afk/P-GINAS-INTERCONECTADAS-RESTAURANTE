@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lunch Go — Historial de Reservas</title>
   <meta name="description" content="Historial completo de reservas y entregas de almuerzos en Lunch Go. Filtra por fecha, almuerzo y estado." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/estilos.css" />
 </head>
 <body>
@@ -37,7 +38,7 @@
     >
       <span></span><span></span><span></span>
     </button>
-    <button id="btn-logout" class="btn btn--ghost btn--sm" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button>
+    <button id="btn-logout" class="btn btn--ghost btn-outline-secondary btn--sm" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button>
   </div>
 </header>
 
@@ -45,7 +46,7 @@
 
 <!-- CONTENIDO PRINCIPAL -->
 <div class="page-wrapper">
-  <main class="main-content" role="main">
+  <main class="main-content container" role="main">
 
     <!-- Encabezado -->
     <div class="page-header">
@@ -56,11 +57,11 @@
 
     <!-- Botones de acceso rápido al panel -->
     <div style="display:flex; gap: var(--space-3); margin-bottom: var(--space-6); flex-wrap: wrap;">
-      <a id="btn-volver-panel" href="empleado.html" class="btn btn--secondary btn--sm">
+      <a id="btn-volver-panel" href="empleado.html" class="btn btn--secondary btn-outline-primary btn--sm">
         <span class="icon" aria-hidden="true">⬅️</span>
         <span id="btn-panel-texto">Volver al panel</span>
       </a>
-      <a href="qr.html" class="btn btn--ghost btn--sm">
+      <a href="qr.html" class="btn btn--ghost btn-outline-secondary btn--sm">
         <span class="icon" aria-hidden="true">📱</span>
         Confirmar recogida
       </a>
@@ -73,7 +74,7 @@
 
         <div>
           <label for="filtro-fecha" class="form-label" style="margin-bottom:4px; font-size: var(--font-size-xs);">Fecha</label>
-          <input type="date" id="filtro-fecha" class="form-input" aria-label="Filtrar por fecha" />
+          <input type="date" id="filtro-fecha" class="form-input form-control" aria-label="Filtrar por fecha" />
         </div>
 
         <div>
@@ -89,10 +90,10 @@
 
         <div>
           <label for="filtro-almuerzo" class="form-label" style="margin-bottom:4px; font-size: var(--font-size-xs);">Almuerzo</label>
-          <input type="text" id="filtro-almuerzo" class="form-input" placeholder="Buscar por nombre..." aria-label="Filtrar por nombre de almuerzo" />
+          <input type="text" id="filtro-almuerzo" class="form-input form-control" placeholder="Buscar por nombre..." aria-label="Filtrar por nombre de almuerzo" />
         </div>
 
-        <button id="btn-limpiar-filtros" class="btn btn--ghost btn--sm" aria-label="Limpiar todos los filtros">
+        <button id="btn-limpiar-filtros" class="btn btn--ghost btn-outline-secondary btn--sm" aria-label="Limpiar todos los filtros">
           Limpiar filtros
         </button>
       </div>
@@ -107,8 +108,8 @@
     <section aria-labelledby="tabla-historial-label">
       <h2 id="tabla-historial-label" class="sr-only">Tabla de historial de reservas</h2>
 
-      <div class="table-wrapper" id="tabla-container">
-        <table class="table" aria-label="Historial de reservas" id="tabla-historial">
+      <div class="table-wrapper table-responsive" id="tabla-container">
+        <table class="table table-hover align-middle" aria-label="Historial de reservas" id="tabla-historial">
           <thead>
             <tr>
               <th scope="col">Fecha</th>
@@ -149,6 +150,7 @@
 </style>
 
 <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="js/auth.js"></script>
 <script src="js/historial.js"></script>
 <script src="js/nav.js"></script>

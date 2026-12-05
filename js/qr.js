@@ -212,7 +212,7 @@ function mostrarResultadoExito(empleado, reserva, fechaEntrega) {
         <p>🕐 ${formatearFecha(fechaEntrega)}</p>
       </div>
     </div>
-    <div class="alert alert--success" style="margin-top: var(--space-4);">
+    <div class="alert alert--success alert-success" style="margin-top: var(--space-4);">
       <span class="alert-icon" aria-hidden="true">✓</span>
       <div>
         El almuerzo de <strong>${escapeHTML(empleado.nombre)}</strong> ha sido marcado como entregado.
@@ -226,7 +226,7 @@ function mostrarResultadoExito(empleado, reserva, fechaEntrega) {
 function mostrarResultadoError(titulo, mensaje) {
   resultadoQR.classList.remove('hidden');
   resultadoQR.innerHTML = `
-    <div class="alert alert--error">
+    <div class="alert alert--error alert-danger">
       <span class="alert-icon" aria-hidden="true">!</span>
       <div>
         <strong>${titulo}</strong><br>

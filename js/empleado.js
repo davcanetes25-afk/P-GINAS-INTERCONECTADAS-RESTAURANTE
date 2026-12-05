@@ -109,7 +109,7 @@ function evaluarHorario() {
   const totalMin = h * 60 + m;
 
   const inicioReservas = 8 * 60;          // 08:00
-  const finReservas    = 10 * 60;         // 10:00
+  const finReservas    = 17 * 60;         // 17:00
   const finCancelacion = 10 * 60 + 30;   // 10:30
 
   const puedeReservar  = totalMin >= inicioReservas && totalMin < finReservas;
@@ -119,12 +119,12 @@ function evaluarHorario() {
     avisoHorario.classList.remove('hidden');
     if (totalMin < inicioReservas) {
       avisoHorarioTxt.textContent =
-        'Las reservas abren a las 8:00 a. m. y cierran a las 10:00 a. m. Vuelve en un momento.';
+        'Las reservas abren a las 8:00 a. m. y cierran a las 17:00 a. m. Vuelve en un momento.';
       estadoHorarioBadge.textContent = '🔒 Reservas cerradas';
       estadoHorarioBadge.className = 'badge badge--cancel';
     } else {
       avisoHorarioTxt.textContent =
-        'El horario de reservas (8:00 – 10:00 a. m.) ha finalizado por hoy. ' +
+        'El horario de reservas (8:00 – 17:00 a. m.) ha finalizado por hoy. ' +
         'Las cancelaciones se permitían hasta las 10:30 a. m.';
       estadoHorarioBadge.textContent = '🔒 Fuera de horario';
       estadoHorarioBadge.className = 'badge badge--cancel';
@@ -165,7 +165,7 @@ function renderizarMenu() {
 
   if (menu.length === 0) {
     menuGrid.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1;">
+      <div class="empty-state col-12">
         <div class="empty-state__icon">🍽️</div>
         <p class="empty-state__title">Sin opciones disponibles</p>
         <p class="empty-state__text">El administrador aún no ha configurado el menú de hoy.</p>
@@ -181,7 +181,7 @@ function renderizarMenu() {
       .join('');
 
     const card = document.createElement('article');
-    card.className = 'meal-card' + (isSelected ? ' selected' : '');
+    card.className = 'meal-card col-12 col-md-6 col-xl-4' + (isSelected ? ' selected' : '');
     card.setAttribute('role', 'listitem');
     card.setAttribute('aria-label', plato.nombre);
     card.setAttribute('data-id', plato.id);
@@ -200,7 +200,7 @@ function renderizarMenu() {
       </div>
       <div class="meal-card__footer">
         <button
-          class="btn btn--ghost btn--sm"
+          class="btn btn--ghost btn-outline-secondary btn--sm"
           data-action="detalles"
           data-id="${plato.id}"
           aria-label="Ver detalles de ${plato.nombre}"
@@ -208,7 +208,7 @@ function renderizarMenu() {
           <span aria-hidden="true">🔍</span> Ver detalles
         </button>
         <button
-          class="btn btn--secondary btn--sm"
+          class="btn btn--secondary btn-outline-primary btn--sm"
           data-action="seleccionar"
           data-id="${plato.id}"
           aria-label="Seleccionar ${plato.nombre} para reservar"
@@ -444,7 +444,7 @@ function renderizarMisReservas() {
       <div class="reservation-item__actions">
         ${puedeModificar ? `
           <button
-            class="btn btn--danger btn--sm"
+            class="btn btn--danger btn-danger btn--sm"
             data-action="cancelar"
             data-id="${r.id}"
             aria-label="Cancelar reserva de ${r.platoNombre}"
@@ -453,7 +453,7 @@ function renderizarMisReservas() {
           </button>
         ` : ''}
         ${r.estado === 'reservada' ? `
-          <a href="qr.html" class="btn btn--primary btn--sm" aria-label="Ir a confirmar recogida">
+          <a href="qr.html" class="btn btn--primary btn-primary btn--sm" aria-label="Ir a confirmar recogida">
             📱 Recoger
           </a>
         ` : ''}

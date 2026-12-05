@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lunch Go — Confirmar recogida</title>
   <meta name="description" content="Confirma la recogida de tu almuerzo en Lunch Go con tu número de cédula." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/estilos.css" />
 </head>
 <body class="page-qr">
@@ -30,7 +31,7 @@
     >
       <span></span><span></span><span></span>
     </button>
-    <button id="btn-logout" class="btn btn--ghost btn--sm" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+    <button id="btn-logout" class="btn btn--ghost btn-outline-secondary btn--sm" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
       Salir
     </button>
   </div>
@@ -39,7 +40,7 @@
 <nav id="mobile-menu" class="navbar__mobile-menu" role="navigation" aria-label="Menú móvil"></nav>
 
 <div class="page-wrapper">
-  <main class="main-content--narrow pickup-page" id="main-qr" role="main">
+  <main class="main-content--narrow container pickup-page" id="main-qr" role="main">
     <header class="page-header pickup-header">
       <p class="pickup-eyebrow">RECOGIDA DE PEDIDOS</p>
       <h1 class="page-header__title">Confirma la entrega</h1>
@@ -48,8 +49,9 @@
       </p>
     </header>
 
-    <div class="pickup-layout">
-      <section class="pickup-card" aria-labelledby="cedula-form-title">
+    <div class="pickup-layout row g-4">
+      <section class="col-12 col-lg-7" aria-labelledby="cedula-form-title">
+        <div class="pickup-card h-100">
         <p class="pickup-card__eyebrow">VALIDACIÓN RÁPIDA</p>
         <h2 id="cedula-form-title" class="pickup-card__title">Ingresa tu cédula</h2>
         <p class="pickup-card__description">
@@ -65,7 +67,7 @@
               type="text"
               id="input-cedula"
               name="cedula"
-              class="form-input"
+              class="form-input form-control"
               placeholder="Ej.: 1-0123-4567"
               inputmode="numeric"
               autocomplete="off"
@@ -82,7 +84,7 @@
           <button
             type="submit"
             id="btn-confirmar-qr"
-            class="btn btn--primary btn--full btn--lg"
+            class="btn btn--primary btn-primary btn--full btn--lg"
             aria-label="Confirmar recogida del almuerzo"
           >
             Confirmar recogida
@@ -90,9 +92,11 @@
         </form>
 
         <div id="resultado-qr" class="hidden pickup-result" tabindex="-1" role="alert" aria-live="assertive"></div>
+        </div>
       </section>
 
-      <aside class="pickup-guide" aria-labelledby="pickup-guide-title">
+      <aside class="col-12 col-lg-5">
+        <div class="pickup-guide h-100" aria-labelledby="pickup-guide-title">
         <div class="pickup-guide__mark" aria-hidden="true">✓</div>
         <p class="pickup-card__eyebrow">EN 3 PASOS</p>
         <h2 id="pickup-guide-title" class="pickup-guide__title">¿Cómo funciona?</h2>
@@ -113,20 +117,22 @@
         <p class="pickup-guide__note" role="note">
           Para validar tu entrega, utiliza tu número de cédula. El lector QR no está disponible por ahora.
         </p>
+        </div>
       </aside>
     </div>
 
     <nav class="pickup-actions" aria-label="Acciones">
-      <a id="link-volver-panel" href="empleado.html" class="btn btn--secondary">
+      <a id="link-volver-panel" href="empleado.html" class="btn btn--secondary btn-outline-primary">
         Volver al menú
       </a>
-      <a href="historial.html" class="btn btn--ghost">
+      <a href="historial.html" class="btn btn--ghost btn-outline-secondary">
         Consultar historial
       </a>
     </nav>
   </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="js/auth.js"></script>
 <script src="js/qr.js"></script>
 <script src="js/nav.js"></script>
